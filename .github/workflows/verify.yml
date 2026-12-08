@@ -1,0 +1,26 @@
+name: Verify Kalemny
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser client logic tests
+        run: node --test src/test/js/*.test.mjs
+      - name: Java integration tests and executable JAR
+        run: mvn --batch-mode verify
+      - name: Forced-restart persistence check
+        run: python tools/verify_restart.py --java "$JAVA_HOME/bin/java"
