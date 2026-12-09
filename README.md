@@ -6,9 +6,8 @@ plain HTML, CSS and JavaScript: no frontend build tools or Internet assets.
 
 **Evaluation V1:** [34-point checklist and oral-defense code map](docs/EVALUATION_V1.md).
 Our chosen extras are registration/persistent storage and group chat. The report is
-in [docs/Design-Report-Draft.pdf](docs/Design-Report-Draft.pdf); V1 requires it and the
-README in the repository, not a printed copy. Complete the real-phone rehearsal
-and fill in IDs/repository details before submitting.
+in [docs/Design-Report.pdf](docs/Design-Report.pdf); V1 requires it and the
+README in the repository, not a printed copy.
 
 Renamed from Link to **Kalemny**. Existing accounts/history and queued messages are
 preserved: the legacy Java package, database filename, cookie and storage keys remain
@@ -93,7 +92,7 @@ malformed frames, multi-batch recovery, transaction rollback, lost acknowledgmen
 four simultaneous live sockets, exact special-character preservation, group replay,
 and disconnected-client expiry within about 10 seconds. No accounts are added to
 your normal database. A GitHub Actions workflow runs these checks and restart verification
-after the project is pushed; its first GitHub run is still pending.
+on every push.
 
 For human testing use different phones, different browser profiles or an incognito
 window. Tabs in one browser profile share the login cookie.
@@ -155,7 +154,7 @@ The UI contract is described in [FRONTEND_CONTRACT.md](docs/FRONTEND_CONTRACT.md
 - [Team responsibilities and workflow](docs/TEAM_WORKFLOW.md)
 - [Benchmark instructions](docs/PERFORMANCE.md)
 - [Requirement evidence and release checklist](docs/RELEASE_CHECKLIST.md)
-- [Three-page design report draft](docs/Design-Report-Draft.pdf) - add team details and real Wi-Fi findings before submission.
+- [Three-page design report](docs/Design-Report.pdf)
 
 Restart/crash persistence can also be checked with Python's standard library after building:
 
@@ -188,4 +187,4 @@ Each member also covers module-specific verification and technical explanations.
 The interface is included as shared integration work and is excluded from the
 comparison of the four primary responsibility areas.
 
-Repository: [yassinelagamy/kalemny](https://github.com/yassinelagamy/kalemny).
+Repository: [Kareem-elbanhawy/kalemny-networks-project](https://github.com/Kareem-elbanhawy/kalemny-networks-project).

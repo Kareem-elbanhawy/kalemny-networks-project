@@ -1,4 +1,4 @@
-"""Generate the three-page report draft from recorded benchmark results.
+"""Generate the three-page design report from recorded benchmark results.
 Requires reportlab; run from the repository root: python tools/create_report.py
 """
 import json
@@ -21,6 +21,15 @@ title = ParagraphStyle('Title', parent=body, fontName='Helvetica-Bold', fontSize
 small = ParagraphStyle('Small', parent=body, fontSize=11, leading=13)
 story = []
 
+# Team details shown on page 1. Edit here, then re-run this script.
+TEAM = [
+    ('Yassin El Agamy', '64-6842'),
+    ('Kareem Elbanhawy', '64-6937'),
+    ('Ahmed Ouda Sweillem', '64-7594'),
+    ('Petro Gad', '64-5887'),
+]
+REPOSITORY = 'github.com/Kareem-elbanhawy/kalemny-networks-project'
+
 def p(text, style=body): story.append(Paragraph(text, style))
 def h(text): p(text, heading)
 def b(text): p('- ' + text, bullet)
@@ -28,7 +37,7 @@ def page(title_text, subtitle):
     p(title_text, title); p(subtitle, small); story.append(Spacer(1, 7))
 
 page('Kalemny / Design report', 'CSEN 503 - Real-Time Client-Server Messaging System')
-b('<b>Team:</b> Yassin El Agamy, Kareem Elbanhawy, Ahmed, Petro. Repository: github.com/yassinelagamy/kalemny. Add university IDs before submission; this remains a team-review draft.')
+b('<b>Team:</b> ' + ', '.join(f'{name} ({uid})' for name, uid in TEAM) + '. <b>Repository:</b> ' + REPOSITORY + '.')
 h('Architecture and OOP')
 b('One laptop runs Java 17 / Spring Boot. Four phones use a responsive browser interface. The laptop serves both the interface and messaging endpoints on port 8080.')
 b('Composition separates domain objects, repository, services and protocol handlers. Constructor injection shares ChatService between HTTP and WebSocket. Simple model classes avoid unnecessary abstractions.')
@@ -82,19 +91,19 @@ b('Trial-mean RTT standard deviation (ms), in table order: ' + ', '.join(f"{row.
 h('Interpretation and additional-feature comparison')
 b('In this run WebSocket had lower mean/p95 receipt RTT. The scheduled 100 ms delivery check materially affects both modes; this is an implementation result, not a universal protocol claim.')
 b('Comparing 2 users with 4 users evaluates group fan-out. Copy throughput increases because each group message produces three recipient copies. Lower RTT also raises sequential throughput. Shared group metadata reduces bytes/copy; WS wrappers add JSON bytes versus HTTP. Headers are excluded, so this is not total network efficiency.')
-b('Repeat on the assessment Wi-Fi and record device/distance details. These file-backed loopback measurements do not establish real phone Wi-Fi performance.')
-h('Submission and team preparation')
-b('Deliver a working five-minute demo, meaningful contributions from all four members in GitHub, this report updated to final facts (maximum three pages), and README plus PDF in the repository. V1 no longer requires a printed copy.')
-b('Retain AI-assistance attribution and document actual contributions. Each member must explain the message path and locate its code within about 30 s; rehearse with all four phones on the same hotspot.')
+b('<b>Limitation:</b> these are file-backed loopback measurements on one laptop. They do not measure phone Wi-Fi performance or the effect of distance from the access point.')
+h('Repository, verification and team')
+b('Code, README and this report are in the GitHub repository. Each member committed their own modules; the shared interface was committed with all four members as co-authors.')
+b('Developed with AI assistance. Each member reviewed and tested their module and can explain it and the full message path from sender to recipient.')
 b('Reproduce correctness with run.ps1 -Test and measurements with run.ps1 -Benchmark. Raw results are in docs/benchmark-results.json and .csv; protocol details and demo steps are in docs/.')
 
 def footer(canvas, doc):
     canvas.setStrokeColor(colors.HexColor('#dce2dd')); canvas.line(48,42,A4[0]-48,42)
     canvas.setFont('Helvetica',11); canvas.setFillColor(sage)
-    canvas.drawString(48,28,'KALEMNY  /  CSEN 503  /  TEAM REVIEW DRAFT')
+    canvas.drawString(48,28,'KALEMNY  /  CSEN 503  /  DESIGN REPORT')
     canvas.drawRightString(A4[0]-48,28,str(doc.page))
 
-output = ROOT / 'docs/Design-Report-Draft.pdf'
+output = ROOT / 'docs/Design-Report.pdf'
 doc = SimpleDocTemplate(str(output),pagesize=A4,rightMargin=48,leftMargin=48,topMargin=42,bottomMargin=55)
 doc.build(story,onFirstPage=footer,onLaterPages=footer)
 print(output)
